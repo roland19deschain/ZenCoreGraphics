@@ -2,7 +2,7 @@ import CoreGraphics
 
 public extension CGRect {
 	
-	/// The coordinates of this rectangles center.
+	/// The center point of the rectangle. Setting it moves the rectangle, keeping its size.
 	var center: CGPoint {
 		get {
 			CGPoint(
@@ -19,7 +19,7 @@ public extension CGRect {
 		}
 	}
 	
-	/// Returns rect translated to origin.
+	/// Returns the rectangle with the same size and the zero origin.
 	var zeroed: CGRect {
 		CGRect(
 			origin: .zero,

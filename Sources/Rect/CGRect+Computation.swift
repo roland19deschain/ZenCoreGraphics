@@ -2,22 +2,23 @@ import CoreGraphics
 
 public extension CGRect {
 	
-	/// Return rectangle's area.
+	/// Returns the area of the rectangle.
 	var area: CGFloat {
 		width * height
 	}
 	
-	/// Return rectangle's diagonal extent.
+	/// Returns the length of the rectangle's diagonal.
 	var diagonalExtent: CGFloat {
 		hypot(width, height)
 	}
 	
-	/**
-	 Creates a rectangle by subtracting the argument from the receiver.
-	 - parameter subtrahend: The rectangle to be subtracted from the receiver.
-	 - parameter edge: The side of the rectangle from which to subtract.
-	 - returns: A rectangle created by subtracting the argument from the receiver (or itself if the argument does not intersect with the receiver).
-	 */
+	/// Returns a rectangle made by cutting off the intersection with the given rectangle
+	/// from the specified edge of the receiver.
+	///
+	/// - Parameters:
+	///   - subtrahend: The rectangle to subtract from the receiver.
+	///   - edge: The edge of the receiver to cut the intersection off from.
+	/// - Returns: The remaining rectangle, or the receiver if the rectangles do not intersect.
 	func subtract(
 		_ subtrahend: CGRect,
 		edge: CGRectEdge

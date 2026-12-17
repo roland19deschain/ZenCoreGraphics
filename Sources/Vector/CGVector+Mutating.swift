@@ -2,7 +2,11 @@ import CoreGraphics
 
 public extension CGVector {
 	
-	/// Adds (dx, dy) to the vector.
+	/// Adds the given offsets to the components of the vector.
+	///
+	/// - Parameters:
+	///   - dx: The value to add to the horizontal component.
+	///   - dy: The value to add to the vertical component.
 	mutating func offset(
 		dx: CGFloat,
 		dy: CGFloat
@@ -11,7 +15,7 @@ public extension CGVector {
 		self.dy += dy
 	}
 	
-	/// Normalizes the vector described by the CGVector to length 1.0.
+	/// Normalizes the vector to the length of `1.0`, keeping its direction.
 	mutating func normalize() {
 		self = normalized
 	}

@@ -2,11 +2,11 @@ import CoreGraphics
 
 public extension CGRect {
 	
-	/**
-	 Creates a rectangle with the given center and dimensions.
-	 - parameter center: The center of the new rectangle
-	 - parameter size: The dimensions of the new rectangle
-	 */
+	/// Creates a rectangle with the given center and size.
+	///
+	/// - Parameters:
+	///   - center: The center of the rectangle.
+	///   - size: The size of the rectangle.
 	init(
 		center: CGPoint,
 		size: CGSize
@@ -19,10 +19,9 @@ public extension CGRect {
 		)
 	}
 	
-	/**
-	 Creates a rectangle with the given size and zero origin.
-	 - parameter size: The size of the new rectangle
-	 */
+	/// Creates a rectangle with the given size and the zero origin.
+	///
+	/// - Parameter size: The size of the rectangle.
 	init(size: CGSize) {
 		self.init(
 			origin: .zero,

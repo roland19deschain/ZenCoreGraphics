@@ -3,12 +3,8 @@ import ZenSwift
 
 public extension Array where Element == CGPoint {
 	
-	/// Two-dimensional rotation can occur in two possible directions.
-	/// A clockwise motion is one that proceeds in the same direction as a clock's hands:
-	/// from the top to the right, then down and then to the left, and back up to the top.
-	/// The opposite sense of rotation or revolution isncounterclockwise.
-	/// Collinearity of a set of points is the property of their lying on a single line.
-	enum CircularMotionDirection {
+	/// The direction in which a sequence of points goes around.
+	enum CircularMotionDirection: Sendable {
 		/// From the top to the right, then down and then to the left, and back up to the top.
 		case clockwise
 		/// The opposite sense of rotation or revolution is counterclockwise.
@@ -17,7 +13,10 @@ public extension Array where Element == CGPoint {
 		case collinear
 	}
 	
-	/// Returns the direction of circular motion of an array of points.
+	/// Returns the direction in which the points go around, in a coordinate system
+	/// with the y-axis pointing down (UIKit).
+	///
+	/// The points are treated as the vertices of a closed polygon.
 	var circularMotionDirection: CircularMotionDirection {
 		guard count > 1 else {
 			return .collinear
@@ -47,8 +46,13 @@ public extension Array where Element == CGPoint {
 		}
 	}
 	
-	/// Returns a Boolean value indicating whether the receiver contains a
-	/// specified point. Equality is checked with specified accuracy.
+	/// Returns a Boolean value indicating whether the array contains the given point
+	/// within the specified accuracy.
+	///
+	/// - Parameters:
+	///   - point: The point to search for.
+	///   - accuracy: The maximum difference of `x` and `y` for points to be considered equal.
+	/// - Returns: `true` if the array contains a point equal to `point`, otherwise `false`.
 	func contains(
 		_ point: CGPoint,
 		accuracy: CGFloat
@@ -64,7 +68,10 @@ public extension Array where Element == CGPoint {
 		return false
 	}
 	
-	/// Returns the point nearest to argument.
+	/// Returns the point of the array nearest to the given point.
+	///
+	/// - Parameter point: The point to measure the distance to.
+	/// - Returns: The nearest point, or `nil` if the array is empty.
 	func nearest(to point: CGPoint) -> Element? {
 		guard count > 0 else {
 			return nil
