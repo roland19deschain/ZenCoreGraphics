@@ -74,18 +74,9 @@ public extension CGPath {
 	func forEach(
 		body: @escaping Body
 	) {
-		let callback: @convention(c) (
-			UnsafeMutableRawPointer,
-			UnsafePointer<CGPathElement>
-		) -> Void = { info, element in
-			let body = unsafeBitCast(info, to: Body.self)
+		applyWithBlock { element in
 			body(element.pointee)
 		}
-		
-		apply(
-			info: unsafeBitCast(body, to: UnsafeMutableRawPointer.self),
-			function: unsafeBitCast(callback, to: CGPathApplierFunction.self)
-		)
 	}
 	
 }

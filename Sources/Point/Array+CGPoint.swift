@@ -21,22 +21,17 @@ public extension Array where Element == CGPoint {
 		guard count > 1 else {
 			return .collinear
 		}
+		// Shoelace formula: the sign of the doubled signed area of the polygon.
+		// Neighbors are taken by index, so repeated points are handled correctly.
+		var sum: CGFloat = 0
 		
-		var map: [CGFloat] = []
-		
-		for current in self {
-			if let next = next(current) {
-				map.append(
-					(next.x - current.x) * (next.y + current.y)
-				)
-			} else if let first = first {
-				map.append(
-					(first.x - current.x) * (first.y + current.y)
-				)
-			}
+		for index in indices {
+			let current = self[index]
+			let next = self[(index + 1) % count]
+			sum += (next.x - current.x) * (next.y + current.y)
 		}
 		
-		switch map.reduce(1, +) {
+		switch sum {
 		case let sum where sum < 0:
 			return .clockwise
 		case let sum where sum > 0:
